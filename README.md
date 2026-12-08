@@ -3,6 +3,8 @@
 > Run durable, user-owned AI applications while keeping their state
 > inspectable and under your control.
 
+**Public site:** <https://lennertvhoy.github.io/StatePort-Site/> · **Releases:** <https://lennertvhoy.github.io/StatePort-Site/releases/> · **Portfolio:** <https://lennertvhoy.github.io/> · **Field Manual:** <https://lennertvhoy.github.io/Lenny_Guides/>
+
 StatePort is the local platform behind applications built with StateSpec. The
 first application path is **StudyState**: a study workspace whose goals,
 progress, evidence, and history live in a durable local repository instead of

@@ -37,8 +37,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-BROKER = Path.home() / "machine-state/tools/opencode-secret-broker/secret_broker.py"
-CLEARANCE_DIR = Path.home() / ".local/state/opencode-secret-broker/clearance"
+_DEFAULT_BROKER_DIR = Path(os.environ.get("STATEPORT_BROKER_DIR", ".stateport-broker"))
+BROKER = Path(os.environ.get("STATEPORT_BROKER_BIN", str(_DEFAULT_BROKER_DIR / "secret_broker.py")))
+CLEARANCE_DIR = Path(os.environ.get("STATEPORT_BROKER_CLEARANCE_DIR", str(_DEFAULT_BROKER_DIR / "clearance")))
 
 EXIT_OK = 0
 EXIT_PROMPT_PENDING = 33
