@@ -1,5 +1,7 @@
 # StatePort
 
+> **Archival notice:** This repository is archived and read-only. This document is preserved as a historical snapshot of the Alpha-series project contract; no further releases are planned.
+
 ## User
 
 The primary user is a student or project owner on a fresh Windows 11 machine
@@ -15,7 +17,7 @@ StudyState templates and any other template that satisfies the supported public
 template contract. The API, worker, execution host, persistence, restart, and
 template actions work together; success is not limited to a compiled frontend.
 
-## Owner acceptance additions — 2026-09-05
+## Owner acceptance additions (2026-09-05)
 
 The next product session must establish both UI correctness and UI completeness.
 Every visible feature must work through its real backend/orchestration effect,
@@ -40,22 +42,15 @@ Resource reductions must preserve functionality, persistence and isolation.
 A dependable anonymous installer remains a foundation of acceptance. Agent-owned
 UI and efficiency checks must ultimately run against the complete installed product;
 a developer environment alone does not establish readiness. Routine qualification
-stays on the workstation using bounded virtualization/containers, not the owner's
-work laptop. The hardware target is a product requirement, not a claim of measured
-compatibility or authorization to move tests to that laptop.
+runs in bounded virtualization and containers; the office-laptop hardware target is
+a product requirement, not a claim of measured compatibility on every laptop model.
 
 ## Scope
 
-Owner execution directive, 2026-09-05: prepare the next session as a sustained
-orchestrator with bounded parallel work until 2026-09-06 07:00 Europe/Brussels
-(05:00 UTC). Prioritize complete application workspace management, qualified
-provider execution, installed UI journeys and measured office-machine resource
-use. The execution plan is in `evidence/one-line-release-001/overnight-handoff.md`;
-this time window does not relax product acceptance or authorize unqualified release.
-
-- Excellent public documentation centered on the supported user journey.
+- Clear public documentation centered on the supported user journey.
 - One anonymous, integrity-checked installer command for Windows 11 + WSL2 +
-  Ubuntu 24.04 AMD64.
+  Ubuntu 24.04 AMD64 (archived at Alpha.26 on `StatePort-Site`), plus the Linux
+  source-checkout Compose path documented in `INSTALL.md`.
 - A working web UI, control API, worker, execution host, persistent state, and
   reboot survival.
 - A general external-template lifecycle: resolve or select source, validate,
@@ -63,27 +58,26 @@ this time window does not relax product acceptance or authorize unqualified rele
   actions, execute approved work, persist results, and recover safely.
 - Proven journeys for the actual ProjectState template, actual StudyState
   template, and an independent third valid template.
-- Additive Alpha.15 release artifacts; all earlier published bytes and the
-  unpublished defective Alpha.14 candidate remain immutable.
-- Owner-authorized 2026-09-05 continuation targets the already-published
-  Alpha.16 successor for the local public rehearsal, preserving Alpha.15 and
-  Alpha.16 bytes and all native complete-product acceptance boundaries.
+- Immutable published release artifacts across the archived Alpha series.
 
-## Follow-on direction (post-release, owner 2026-09-29)
+## Follow-on direction (historical, unbuilt)
 
-After the current slice closes, StatePort grows toward letting users work with AI the way the owner does:
-a mechanical autonomous-run supervisor, quota-aware provider routing, an optional external-companion contract,
-a built-in resource governor and multi-session supervision, all as optional capability-gated adapters. Queue and
-order: `BACKLOG.md` (BL-POST-01..06). This adds no scope or acceptance to the current slice.
+Planned follow-on ideas recorded before archival included a mechanical
+autonomous-run supervisor, quota-aware provider routing, an optional
+external-companion contract, a built-in resource governor, and multi-session
+supervision as optional capability-gated adapters. None of these were built
+before the repository was archived.
 
 ## Non-goals
 
 - Calling a frontend build, unit-test count, synthetic fixture, staged installer,
   or simulated WSL identity a completed product.
-- Replacing the strict one-line installation requirement with Docker Compose,
-  a developer checkout, manual dependency setup, or a second launcher.
-- Supporting WSL1, native Linux, macOS, or arbitrary untrusted template behavior
-  in this slice.
+- Replacing the one-line public installer path for Windows 11 + WSL2 with manual
+  dependency setup or a second launcher (the Linux Podman/Docker Compose path in
+  `INSTALL.md` is a separate source-checkout developer option, not a replacement
+  for the WSL2 one-line installer).
+- Supporting WSL1, macOS, native Windows without WSL2, or arbitrary untrusted
+  template behavior in the Alpha series.
 - Claiming human acceptance, independent audit, stability, or production
   qualification without the corresponding evidence.
 - Workflow machinery, counters, control-head rebinding, or release ceremony that

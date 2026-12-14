@@ -1,8 +1,6 @@
 # StatePort Positioning
 
-> Canonical framing source of record for how StatePort is positioned. This is a
-> positioning and architecture-framing document, not a release, availability, or
-> superiority claim. Current delivery state is bounded explicitly in §6.
+> **Historical design record (archived):** The `StatePort-Source` repository is archived and read-only. This document preserves the architecture framing written during development and is not a claim of active maintenance, future releases, or superiority. Current delivery state at archival is bounded in §6.
 
 ## 1. Central positioning
 
@@ -15,7 +13,7 @@ perform permitted actions, evaluate outcomes, and adapt over time.
 StatePort supports multiple models of human oversight, and **governance is the
 mechanism that makes persistent and increasingly autonomous applications
 trustworthy, controllable, portable, and appropriate for different users and
-risk environments — not the purpose of the product by itself.**
+risk environments, not the purpose of the product by itself.**
 
 ### Framing correction
 
@@ -41,7 +39,7 @@ is being governed.
 4. **App experience:** StudyState, StateSpec, ClassState, LifeState, and other
    domain-specific applications.
 5. **Continuous operation:** applications can observe, plan, act, evaluate, and
-   adapt over time — supervised, interruptible, and receipted (never "naked"
+   adapt over time, supervised, interruptible, and receipted (never "naked"
    autonomy).
 6. **Oversight spectrum:** human-driven, human-in-the-loop, human-on-the-loop,
    and bounded autonomy.
@@ -83,7 +81,7 @@ engine**. That requires first-class platform support for:
 This is broader and more useful than framing everything as approvals and
 governance.
 
-## 4. Oversight spectrum — a per-action policy, not a per-app label
+## 4. Oversight spectrum: a per-action policy, not a per-app label
 
 StatePort supports an **oversight spectrum**, configurable per application,
 capability, action, and risk level:
@@ -99,7 +97,7 @@ The key architectural point: **the oversight mode belongs to the action policy,
 not permanently to the entire platform or even the entire app.** One application
 may autonomously reorganize tomorrow's review queue, ask for confirmation before
 changing a certification target, and prohibit sharing personal data without
-explicit approval — three different oversight policies within one application.
+explicit approval: three different oversight policies within one application.
 
 ### Default by application class
 
@@ -118,13 +116,13 @@ per-action-policy principle rather than contradicting it.
 Each oversight mode maps onto contracts StatePort already defines; no mode
 requires a separate platform:
 
-- **Human-driven / human-in-the-loop** — `RuntimeProfile` approval policy, the
+- **Human-driven / human-in-the-loop:** `RuntimeProfile` approval policy, the
   approval gate, and `deny_by_default_for` external/destructive actions.
-- **Human-on-the-loop** — a leased write run bound to a base Git SHA, bounded
+- **Human-on-the-loop:** a leased write run bound to a base Git SHA, bounded
   budgets and rate limits, exception-based notifications, and the ability to
   pause, redirect, or reverse; every action produces a `RunReceipt` and
   inspectable state diff.
-- **Bounded autonomy** — the same lease/receipt/transaction closure, plus
+- **Bounded autonomy:** the same lease/receipt/transaction closure, plus
   reversible-only-by-default action scope, hard budget/rate caps, and
   confidence-based escalation that hands control back to a human when
   conditions change.
@@ -135,13 +133,13 @@ oversight-as-per-action-policy. It also mirrors the failure-repair mode ladder
 in the runtime authority policy, applied here to
 normal application operation rather than to failure recovery.
 
-## 6. Honesty boundary — delivered versus declared
+## 6. Honesty boundary: delivered versus declared
 
 This spectrum is the **architectural target space**, not a current capability
 claim.
 
-- **Delivered today:** the left and centre of the spectrum — human-driven,
-  human-in-the-loop, and human-on-the-loop operation, with every action
+- **Delivered at archival:** the left and centre of the spectrum (human-driven,
+  human-in-the-loop, and human-on-the-loop operation), with every action
   receipted.
 - **Locked product vision (2026-07-19):** three-level authorization, every
   action receipted, and **no unattended autonomy**; agents never modify the
@@ -151,7 +149,7 @@ claim.
   bounded autonomy always carries explicit permissions, budgets, escalation
   rules, and reversal. Like every platform feature, it requires its own
   authority, threat model, test suite, integration evidence, rollback, and
-  product acceptance before it is delivered — it does not inherit release trust
+  product acceptance before it is delivered; it does not inherit release trust
   from this positioning document.
 
 No claim here is a release, installation, remote-CI, human-acceptance, or
@@ -169,7 +167,7 @@ boundaries and [`SECURITY.md`](SECURITY.md) for the safety model.
 ## 8. Execution providers are opinionated, not interchangeable
 
 A coding agent is not merely a model plus tools. It arrives inside a behavioural
-harness — system prompt and defaults, planning and acting, tool set and
+harness covering system prompt and defaults, planning and acting, tool set and
 result presentation, filesystem and shell access, approval behaviour, context
 selection/compression/memory, retry/timeout/recovery, subagent orchestration,
 model selection and reasoning effort, edit-vs-patch-vs-commit semantics,
@@ -182,15 +180,15 @@ providers**, not neutral interchangeable workers.
 
 ### Three explicit layers
 
-1. **StatePort control plane** — owns canonical application state, objectives,
+1. **StatePort control plane:** owns canonical application state, objectives,
    identity and authorization, capability grants, budgets and deadlines,
    lifecycle state, approval gates, validation requirements, evidence
    retention, cancellation intent, and final acceptance.
-2. **Harness adapter** — translates between the StatePort execution contract and
+2. **Harness adapter:** translates between the StatePort execution contract and
    a particular harness. It *declares what it can actually guarantee* rather
    than pretending every harness supports the same features, and records
    explicit degradation where a guarantee is partial or absent.
-3. **External execution harness** — Pi, Codex, Claude Code, OpenCode, or another
+3. **External execution harness:** Pi, Codex, Claude Code, OpenCode, or another
    runtime performs work according to both the StatePort request and its own
    internal behaviour. StatePort observes and constrains it as far as
    technically possible, but does not claim to completely define it.
@@ -202,8 +200,8 @@ providers**, not neutral interchangeable workers.
 | Package portability | A StateSpec package runs through any conforming adapter | Yes |
 | Execution compatibility | An adapter can receive a task and return a result | Yes |
 | Behavioural equivalence | Identical agent behaviour across harnesses | **No** |
-| Security equivalence | Identical safety posture from the harness itself | **No** — enforced uniformly *outside* the host, not equivalent *from* the host |
-| Evidence equivalence | Identical event/tool/usage shape | **No** — contracts are shared; per-surface shape degrades and is recorded |
+| Security equivalence | Identical safety posture from the harness itself | **No** (enforced uniformly *outside* the host, not equivalent *from* the host) |
+| Evidence equivalence | Identical event/tool/usage shape | **No** (contracts are shared; per-surface shape degrades and is recorded) |
 
 ### Claim boundaries
 
@@ -227,16 +225,16 @@ limits, process-tree ownership and termination, repository worktrees, and
 transactional staging. The harness is assumed capable of misunderstanding or
 ignoring behavioural instructions; the operating environment still enforces the
 important boundaries. Completion is never taken from the harness's "done"
-statement — StatePort determines acceptance through its own tests, schemas,
+statement; StatePort determines acceptance through its own tests, schemas,
 diff gates, and human acceptance.
 
 ### Requirements versus preferences
 
-The execution contract separates hard **requirements** (a provider must not
-violate them — e.g. confirmed process-tree cancellation, denied network,
-workspace-only filesystem, structured evidence) from substitutable
-**preferences** (a provider may substitute — e.g. model, reasoning effort,
-parallelism). A provider may substitute preferences; it must never silently
+The execution contract separates hard **requirements** (rules a provider must not
+violate, such as confirmed process-tree cancellation, denied network,
+workspace-only filesystem, and structured evidence) from substitutable
+**preferences** (settings a provider may substitute, such as model, reasoning
+effort, and parallelism). A provider may substitute preferences; it must never silently
 violate a requirement, and a run is refused when the selected provider cannot
 meet a required guarantee rather than silently degrading.
 
@@ -292,24 +290,23 @@ The ten underweighted architectural risks (direct-write contradiction, hidden
 state, intent drift, unenforceable authority, context on the boundary,
 evidence-as-transcript, completion collapse, provenance gaps, concurrent
 executors, external side effects) and the ten required architecture tests are
-recorded in ADR-0003 and scoped as engineering under `BL-BOUNDARY-001`. They
-are architectural questions, not confirmed implementation defects.
+recorded in ADR-0003 as architectural design questions, not confirmed
+implementation defects.
 
 ## 10. Propagation
 
-This document is the framing source of record. It propagates to:
+This document served as the framing source of record for:
 
-- `PROJECT.md` and `AGENTS.md` — outcome, durable product boundaries, and
+- `PROJECT.md` and `AGENTS.md`: outcome, durable product boundaries, and
   human/agent authority boundaries.
-- `README.md` and `docs/ARCHITECTURE.md` — lead framing, three-layer model,
+- `README.md` and `docs/ARCHITECTURE.md`: lead framing, three-layer model,
   ownership boundary, and core thesis.
-- `docs/adr/0003-application-execution-ownership-boundary.md` — the binding
+- `docs/adr/0003-application-execution-ownership-boundary.md`: the binding
   ownership-boundary decision, risk register, and required architecture tests.
-- `docs/NAMING.md` and `docs/DOCUMENTATION_MAP.md` — provider vocabulary and
+- `docs/NAMING.md` and `docs/DOCUMENTATION_MAP.md`: provider vocabulary and
   topic naming.
-- The Stateware whitepaper and the public site (`StatePort-Site`) — derived from
-  this canonical source in a separate, scoped slice.
-- In-product copy — where framing appears in the application shell.
+- The Stateware whitepaper and the archived public site (`StatePort-Site`).
+- In-product copy where framing appeared in the application shell.
 
 Current delivery status is tracked only in `STATE.yaml` and its active evidence
 summary.

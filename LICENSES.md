@@ -23,9 +23,10 @@ canonical template sources, user instances, credentials, or external assets.
 
 ## Contributions and commercial exceptions
 
-External contributions require the process in [CONTRIBUTING.md](CONTRIBUTING.md)
-and the contributor-license policy in [CLA.md](CLA.md). A commercial exception
-or dual-license arrangement is not granted by this repository; it requires a
+This repository is archived and read-only and is no longer accepting pull
+requests or external contributions (see [CONTRIBUTING.md](CONTRIBUTING.md) and
+[CLA.md](CLA.md) for the historical policy). A commercial exception or
+dual-license arrangement is not granted by this repository; it requires a
 separate written agreement from the copyright holder.
 
 ## Trademark and attribution

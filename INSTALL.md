@@ -1,11 +1,12 @@
 # Install
 
-> Run the StatePort product locally with one command.
+> **Archival notice:** This repository (`StatePort-Source`) is archived and read-only. No further releases are planned.
 
-This page covers the source-checkout Compose path. A verified no-checkout
-install path (signed release index, digest-pinned images, rootless Quadlet)
-exists as a private alpha candidate; it is not offered as a public download
-yet.
+Run the archived StatePort local-alpha stack from a source checkout with one command.
+
+This page covers the source-checkout Compose path on Linux. The signed no-checkout
+installer and archived Alpha.26 release files (digest-pinned images and rootless
+Quadlet) are published on the archived [StatePort-Site](https://lennertvhoy.github.io/StatePort-Site/).
 
 ## Prerequisites
 
@@ -47,9 +48,9 @@ arguments from the checkout before building.
 
 This starts three services, all bound to loopback only:
 
-- **stateport-web** — the application product (same-origin AppServer) on `127.0.0.1:8080`
-- **stateport-api** — the governed local API on `127.0.0.1:8790`
-- **stateport-worker** — the governed run worker on `127.0.0.1:8791`
+- **stateport-web**: the application product (same-origin AppServer) on `127.0.0.1:8080`
+- **stateport-api**: the governed local API on `127.0.0.1:8790`
+- **stateport-worker**: the governed run worker on `127.0.0.1:8791`
 
 Nothing listens on a non-loopback interface.
 
@@ -75,4 +76,4 @@ podman compose down -v
   preserved. Ports 8080, 8790, and 8791 on `127.0.0.1` must be free
   before starting.
 - This is a local-alpha install. It is not a hosted or production
-  deployment; see the local-alpha boundaries in `README.md`.
+  deployment; see [docs/LOCAL_ALPHA_LIMITATIONS.md](docs/LOCAL_ALPHA_LIMITATIONS.md).
